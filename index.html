@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>El Gato Negro — Edgar Allan Poe</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=UnifrakturMaguntia&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+
+  <style>
+
+    :root {
+      --act1-bg: #fdf8f2;
+      --act1-text: #2c2416;
+      --act1-accent: #c8956c;
+      --act1-muted: #9e8b78;
+      --act1-card: #ffffff;
+      --act1-border: #e8ddd2;
+
+      --act2-bg: #1a1209;
+      --act2-text: #d4c4a8;
+      --act2-accent: #8b1a1a;
+      --act2-muted: #6b5a42;
+      --act2-card: #0f0a04;
+      --act2-border: #3a2a18;
+
+      --act3-bg: #050205;
+      --act3-text: #c0a0a0;
+      --act3-accent: #6b0000;
+      --act3-muted: #4a2020;
+      --act3-card: #0a0005;
+      --act3-border: #2a0a0a;
+    }
+
+    /* =============================================
+       HERO / PORTADA
+    ============================================= */
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--act1-bg);
+      color: var(--act1-text);
+      font-family: 'Lora', Georgia, serif;
+      transition: background 1.2s ease, color 1.2s ease;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--act1-bg);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, #f5e6d3 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Crimson Pro', serif;
+      font-size: .85rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--act1-accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--act1-text);
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--act1-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--act1-accent);
+      margin-bottom: 2rem;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--act1-muted);
+      max-width: 460px;
+    }
+
+    .scroll-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      margin-top: 2.5rem;
+      font-family: 'Crimson Pro', serif;
+      font-size: .9rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--act1-accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--act1-accent);
+      padding-bottom: 2px;
+      transition: opacity .2s;
+    }
+    .scroll-cta:hover { opacity: .7; color: var(--act1-accent); }
+
+    .hero-cat-img {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 4px;
+      box-shadow: 20px 20px 60px rgba(44,36,22,.15);
+      object-fit: cover;
+      aspect-ratio: 3/4;
+    }
+
+    /* =============================================
+       ACT HEADERS
+    ============================================= */
+    .act-header {
+      padding: 5rem 0 3rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .act-number {
+      font-family: 'Crimson Pro', serif;
+      font-size: .8rem;
+      letter-spacing: .5em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .act-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .act-tagline {
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+    }
+
+    /* =============================================
+       ACT 1 — Limpio, cálido, minimalista
+    ============================================= */
+    #act1 {
+      background: var(--act1-bg);
+      padding: 0 0 6rem;
+    }
+
+    #act1 .act-number { color: var(--act1-accent); }
+    #act1 .act-title { color: var(--act1-text); }
+    #act1 .act-tagline { color: var(--act1-muted); }
+
+    #act1 p {
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: var(--act1-text);
+      margin-bottom: 1.5rem;
+    }
+
+    .act1-media-card {
+      background: var(--act1-card);
+      border: 1px solid var(--act1-border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .act1-media-card img,
+    .act1-media-card iframe {
+      width: 100%;
+      display: block;
+    }
+
+    .act1-media-card .caption {
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      font-size: .85rem;
+      color: var(--act1-muted);
+      padding: .75rem 1rem;
+      border-top: 1px solid var(--act1-border);
+    }
+
+    .act1-pullquote {
+      border-left: 3px solid var(--act1-accent);
+      padding: 1rem 0 1rem 2rem;
+      margin: 2.5rem 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--act1-text);
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       ACT 2 — Oscuro, tenso, perturbado
+    ============================================= */
+    #act2 {
+      background: var(--act2-bg);
+      padding: 0 0 6rem;
+      position: relative;
+    }
+
+    #act2::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0,0,0,.04) 3px,
+        rgba(0,0,0,.04) 4px
+      );
+      pointer-events: none;
+    }
+
+    #act2 .act-number { color: var(--act2-accent); }
+    #act2 .act-title { color: var(--act2-text); }
+    #act2 .act-tagline { color: var(--act2-muted); }
+
+    #act2 p {
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: var(--act2-text);
+      margin-bottom: 1.5rem;
+    }
+
+    .act2-media-card {
+      background: var(--act2-card);
+      border: 1px solid var(--act2-border);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(139,26,26,.15);
+    }
+
+    .act2-media-card img,
+    .act2-media-card iframe {
+      width: 100%;
+      display: block;
+      filter: saturate(.6) contrast(1.1);
+    }
+
+    .act2-media-card .caption {
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      font-size: .85rem;
+      color: var(--act2-muted);
+      padding: .75rem 1rem;
+      border-top: 1px solid var(--act2-border);
+    }
+
+    .act2-pullquote {
+      border-left: 3px solid var(--act2-accent);
+      padding: 1rem 0 1rem 2rem;
+      margin: 2.5rem 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--act2-text);
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       ACT 3 — Roto, caótico, terror absoluto
+    ============================================= */
+    #act3 {
+      background: var(--act3-bg);
+      padding: 0 0 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #act3::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(107,0,0,.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(50,0,0,.3) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    #act3 .act-number { color: var(--act3-accent); letter-spacing: .8em; }
+
+    #act3 .act-title {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: #8b0000;
+      text-shadow: 2px 2px 0 #3a0000, 0 0 30px rgba(139,0,0,.5);
+      transform: skew(-2deg);
+      display: inline-block;
+    }
+
+    #act3 .act-tagline { color: #5a3030; }
+
+    #act3 p {
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: var(--act3-text);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Glitch effect on certain paragraphs in act 3 */
+    .glitch-text {
+      position: relative;
+      animation: glitch-shift 8s infinite;
+    }
+
+    @keyframes glitch-shift {
+      0%, 94%, 100% { transform: none; text-shadow: none; }
+      95% { transform: translate(-2px, 0); text-shadow: 2px 0 #8b0000; }
+      96% { transform: translate(2px, 0); text-shadow: -2px 0 #3a0000; }
+      97% { transform: translate(-1px, 0); text-shadow: 1px 0 #8b0000; }
+      98% { transform: none; }
+    }
+
+    .act3-media-card {
+      background: #000;
+      border: 1px solid #2a0a0a;
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px #3a0000,
+        0 12px 60px rgba(107,0,0,.3),
+        inset 0 0 30px rgba(0,0,0,.8);
+      position: relative;
+    }
+
+    .act3-media-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,.3) 2px,
+        rgba(0,0,0,.3) 3px
+      );
+      pointer-events: none;
+    }
+
+    .act3-media-card img,
+    .act3-media-card iframe {
+      width: 100%;
+      display: block;
+      filter: saturate(.1) contrast(1.4) brightness(.7);
+    }
+
+    .act3-media-card .caption {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 1rem;
+      color: #5a2020;
+      padding: .75rem 1rem;
+      border-top: 1px solid #2a0a0a;
+    }
+
+    .act3-pullquote {
+      border-left: none;
+      border: 1px solid #3a0000;
+      padding: 1.5rem 2rem;
+      margin: 2.5rem 0;
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 1.5rem;
+      color: #8b2020;
+      line-height: 1.6;
+      background: rgba(107,0,0,.08);
+      position: relative;
+      transform: rotate(-.5deg);
+    }
+
+    .act3-pullquote::before {
+      content: '❝';
+      position: absolute;
+      top: -1rem;
+      left: 1rem;
+      font-size: 3rem;
+      color: #3a0000;
+      line-height: 1;
+    }
+
+    /* blood drip decoration */
+    .blood-drip {
+      text-align: center;
+      font-size: 2rem;
+      color: #6b0000;
+      letter-spacing: .5rem;
+      margin: 3rem 0;
+      animation: drip 3s ease-in-out infinite;
+    }
+
+    @keyframes drip {
+      0%, 100% { transform: translateY(0); opacity: .6; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* =============================================
+       NAV / PROGRESS
+    ============================================= */
+    .act-nav {
+      position: fixed;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .act-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(200,149,108,.3);
+      border: 1px solid rgba(200,149,108,.5);
+      cursor: pointer;
+      transition: all .3s ease;
+    }
+
+    .act-dot.active { background: #c8956c; transform: scale(1.4); }
+    .act-dot[data-act="2"] { border-color: rgba(139,26,26,.5); background: rgba(139,26,26,.3); }
+    .act-dot[data-act="2"].active { background: #8b1a1a; }
+    .act-dot[data-act="3"] { border-color: rgba(107,0,0,.5); background: rgba(107,0,0,.3); }
+    .act-dot[data-act="3"].active { background: #6b0000; }
+
+    /* =============================================
+       SECTION DIVIDERS
+    ============================================= */
+    .divider-act1 {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--act1-border), transparent);
+      margin: 3rem 0;
+    }
+
+    .divider-act2 {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--act2-border), transparent);
+      margin: 3rem 0;
+    }
+
+    .divider-act3 {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #3a0000, transparent);
+      margin: 3rem 0;
+    }
+
+    /* =============================================
+       TRANSITION OVERLAYS between acts
+    ============================================= */
+    .act-transition {
+      height: 160px;
+      position: relative;
+    }
+
+    .act-transition.t1to2 {
+      background: linear-gradient(to bottom, var(--act1-bg), var(--act2-bg));
+    }
+
+    .act-transition.t2to3 {
+      background: linear-gradient(to bottom, var(--act2-bg), var(--act3-bg));
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    #footer {
+      background: #030103;
+      border-top: 1px solid #1a0a0a;
+      padding: 4rem 0 2rem;
+      color: #5a3a3a;
+    }
+
+    #footer .footer-brand {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 1.8rem;
+      color: #6b0000;
+      margin-bottom: .5rem;
+    }
+
+    #footer .footer-quote {
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      font-size: .95rem;
+      color: #3a2020;
+      margin-bottom: 2rem;
+    }
+
+    #footer h6 {
+      font-family: 'Crimson Pro', serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-size: .75rem;
+      color: #4a2020;
+      margin-bottom: 1rem;
+    }
+
+    #footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #footer ul li {
+      font-size: .9rem;
+      color: #5a3a3a;
+      padding: .25rem 0;
+      border-bottom: 1px solid #1a0a0a;
+    }
+
+    #footer .footer-bottom {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #1a0a0a;
+      font-size: .8rem;
+      color: #2a1515;
+      text-align: center;
+      font-family: 'Crimson Pro', serif;
+    }
+
+    /* =============================================
+       UTILITIES
+    ============================================= */
+    .text-act1-accent { color: var(--act1-accent) !important; }
+    .text-act2-accent { color: var(--act2-accent) !important; }
+
+    @media (max-width: 767px) {
+      .act-nav { display: none; }
+      .hero-cat-img { margin-top: 3rem; max-width: 100%; }
+    }
+
+    /* Fade-in on scroll */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Video responsive */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- =============================================
+     FIXED NAV DOTS
+============================================= -->
+<nav class="act-nav" aria-label="Navegación por actos">
+  <div class="act-dot active" data-act="1" onclick="document.getElementById('act1').scrollIntoView({behavior:'smooth'})" title="Acto I"></div>
+  <div class="act-dot" data-act="2" onclick="document.getElementById('act2').scrollIntoView({behavior:'smooth'})" title="Acto II"></div>
+  <div class="act-dot" data-act="3" onclick="document.getElementById('act3').scrollIntoView({behavior:'smooth'})" title="Acto III"></div>
+</nav>
+
+<!-- =============================================
+     HERO
+============================================= -->
+<section id="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <p class="hero-eyebrow">Edgar Allan Poe · 1843</p>
+        <h1 class="hero-title">El Gato<br/>Negro</h1>
+        <p class="hero-subtitle">Una confesión desde el umbral de la locura</p>
+        <div class="hero-divider"></div>
+        <p class="hero-lead">
+          Un hombre escribe sus últimas palabras antes de morir. 
+          Lo que cuenta no es una historia de terror: es el retrato 
+          de una mente que se destruye a sí misma, acto por acto.
+        </p>
+        <a href="#act1" class="scroll-cta">
+          Comenzar lectura
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </a>
+      </div>
+      <div class="col-lg-6 text-center">
+        <!-- Ilustración vintage de gato negro -->
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/220px-Camponotus_flavomarginatus_ant.jpg"
+          onerror="this.src='https://placehold.co/480x640/fdf8f2/c8956c?text=🐈‍⬛%0AEl+Gato+Negro'"
+          alt="Ilustración oscura de un gato negro"
+          class="hero-cat-img"
+          style="background:#fdf8f2; object-fit:contain;"
+        />
+        <!-- Usamos una imagen descriptiva del relato -->
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Sleeping_cat_on_her_back.jpg/640px-Sleeping_cat_on_her_back.jpg"
+          onerror="this.src=''"
+          alt=""
+          style="display:none"
+        />
+        <!-- Imagen de gato real para portada -->
+        <div style="background: linear-gradient(135deg,#2c2416,#1a1209); border-radius:4px; box-shadow: 20px 20px 60px rgba(44,36,22,.15); aspect-ratio:3/4; display:flex; align-items:center; justify-content:center; max-width:480px; margin:0 auto;">
+          <div style="text-align:center; color:#c8956c;">
+            <div style="font-size:8rem; line-height:1; margin-bottom:1rem;">🐈‍⬛</div>
+            <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:#9e8b78; margin:0; padding:0 2rem;">
+              "En la perversidad del alma humana<br>reside el germen de su destrucción."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     ACTO I — La vida tranquila / El primer gato
+============================================= -->
+<section id="act1">
+  <div class="act-header">
+    <p class="act-number text-act1-accent">— Acto I —</p>
+    <h2 class="act-title">La inocencia perdida</h2>
+    <p class="act-tagline" style="color:var(--act1-muted);">El hombre, el amor, y Plutón el gato negro</p>
+  </div>
+
+  <div class="container">
+
+    <!-- Introducción: el narrador -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-7 col-md-10">
+        <div class="fade-in-up">
+          <p>
+            El narrador es un hombre que escribe desde su celda, la noche 
+            anterior a su ejecución. Desde niño fue conocido por su 
+            carácter dócil y su amor profundo por los animales. Creció 
+            rodeado de mascotas que le daban compañía, y al casarse, su 
+            esposa —de igual temperamento— llenó el hogar de aves, 
+            peces, un perro, conejos y, sobre todos, un gato negro de 
+            extraordinaria belleza al que llamaron <em>Plutón</em>.
+          </p>
+          <p>
+            Plutón era el favorito. Seguía a su amo a todas partes, 
+            era inteligente, afectuoso y fiel. Por años, la vida transcurrió 
+            en una calma casi perfecta: trabajo, hogar, animales, y la 
+            compañía de una esposa comprensiva.
+          </p>
+        </div>
+
+        <div class="act1-pullquote fade-in-up">
+          Desde la infancia fui conocido por la docilidad y humanidad 
+          de mi carácter. Mi ternura hacia los animales fue uno de 
+          mis rasgos más notables.
+        </div>
+      </div>
+    </div>
+
+    <!-- Media: Imagen + texto lado a lado -->
+    <div class="row align-items-center g-4 mb-5 fade-in-up">
+      <div class="col-md-5">
+        <div class="act1-media-card">
+          <!-- GIF de gato negro tranquilo/doméstico -->
+          <img
+            src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"
+            alt="Gato negro tranquilo"
+            loading="lazy"
+          />
+          <p class="caption">Plutón, el gato negro favorito del narrador, era una criatura de afecto y devoción.</p>
+        </div>
+      </div>
+      <div class="col-md-7">
+        <h4 class="mb-3" style="font-family:'Playfair Display',serif; color:var(--act1-text);">El veneno lento del alcohol</h4>
+        <p>
+          Pero algo comenzó a cambiar. El hombre cayó presa de la 
+          bebida —el alcohol, ese veneno que deforma el carácter 
+          antes de destruir el cuerpo. Su temperamento se tornó 
+          irritable. La paciencia que antes lo definía se evaporó, 
+          reemplazada por accesos de ira que asustaban a su esposa 
+          y perturbaban a sus animales.
+        </p>
+        <p>
+          Solo Plutón permanecía a su lado, con esa fidelidad 
+          irracional que tienen los animales hacia quienes los aman, 
+          aunque ese amor ya hubiera comenzado a corromperse.
+        </p>
+        <div class="divider-act1"></div>
+        <p style="font-size:.9rem; color:var(--act1-muted); font-style:italic;">
+          Poe convierte al alcohol en el primer villano de la historia: 
+          no un monstruo externo, sino la degradación interior del propio protagonista.
+        </p>
+      </div>
+    </div>
+
+    <!-- Video: contexto de la obra -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 fade-in-up">
+        <div class="act1-media-card">
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/PIkTnCZpMgQ"
+              title="El gato negro - Edgar Allan Poe explicado"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="caption">Contexto literario: "El Gato Negro" en el universo de Poe y el horror psicológico del siglo XIX.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- El primer crimen -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-7 col-md-10">
+        <div class="fade-in-up">
+          <h4 style="font-family:'Playfair Display',serif; color:var(--act1-text); margin-bottom:1.2rem;">El primer acto de horror</h4>
+          <p>
+            Una noche, ebrio, el hombre tomó a Plutón. El gato, 
+            asustado, le arañó levemente la mano. Aquello fue suficiente.
+            En un acceso de furia que ni él mismo entendía, sacó una 
+            navaja y le arrancó uno de los ojos al animal. A la mañana 
+            siguiente, con la sobriedad, llegó el horror y la vergüenza. 
+            Pero la semilla de la perversión ya había germinado.
+          </p>
+          <p>
+            Plutón se recuperó físicamente. El ojo faltante dejaba 
+            una cuenca vacía, oscura —un agujero en la cara del gato 
+            que era también un agujero en la conciencia de su amo. 
+            El animal comenzó a huir de él. Y esa huida, lejos de 
+            provocar arrepentimiento, generó una irritación creciente 
+            en el narrador.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Imagen: ojo del gato / perturbador pero contenido en el acto 1 -->
+    <div class="row align-items-center g-4 mb-5 flex-md-row-reverse fade-in-up">
+      <div class="col-md-5">
+        <div class="act1-media-card">
+          <img
+            src="https://media.giphy.com/media/3o7TKDt0NRjVCX60YE/giphy.gif"
+            alt="Gato observando, misterioso"
+            loading="lazy"
+          />
+          <p class="caption">La mirada del gato comenzó a convertirse en acusación silenciosa para el narrador.</p>
+        </div>
+      </div>
+      <div class="col-md-7">
+        <h4 class="mb-3" style="font-family:'Playfair Display',serif; color:var(--act1-text);">La perversidad del espíritu humano</h4>
+        <p>
+          Poe introduce aquí uno de sus conceptos más perturbadores: 
+          la <em>perversidad</em> como fuerza primitiva del alma. El hombre 
+          reconoce que no hay razón lógica para lo que hace; es 
+          precisamente porque <em>sabe</em> que está mal que siente el 
+          impulso irresistible de hacerlo.
+        </p>
+        <p>
+          El Acto I termina con el ahorcamiento de Plutón. El hombre 
+          lo cuelga de una rama en el jardín. Aquella misma noche, 
+          el fuego destruye su casa. Solo el muro donde dormía el 
+          gato permanece en pie, con la silueta del animal grabada 
+          en el yeso —como una marca que el universo dejó para no 
+          ser olvidada.
+        </p>
+      </div>
+    </div>
+
+    <div class="divider-act1"></div>
+
+    <!-- Fin del acto: gancho hacia el acto 2 -->
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center fade-in-up">
+        <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.15rem; color:var(--act1-muted);">
+          El hombre creyó haber enterrado su culpa con el gato.<br/>
+          Pero la culpa, como ciertos gatos, siempre regresa.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Transición Acto 1 → 2 -->
+<div class="act-transition t1to2"></div>
+
+<!-- =============================================
+     ACTO II — El segundo gato / La paranoia
+============================================= -->
+<section id="act2">
+  <div class="act-header">
+    <p class="act-number" style="color:var(--act2-accent);">— Acto II —</p>
+    <h2 class="act-title" style="color:var(--act2-text); font-family:'Playfair Display',serif;">El regreso de lo reprimido</h2>
+    <p class="act-tagline" style="color:var(--act2-muted);">Un nuevo gato. Una nueva pesadilla.</p>
+  </div>
+
+  <div class="container">
+
+    <!-- El segundo gato aparece -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-7 col-md-10">
+        <div class="fade-in-up">
+          <p>
+            Meses después, el hombre descubrió en una taberna 
+            un gato negro de tamaño y apariencia casi idénticos 
+            a Plutón. La única diferencia: una mancha blanca en 
+            el pecho, informe y variable, que el narrador no podía 
+            dejar de mirar. Lo llevó a casa. Su esposa lo adoró 
+            de inmediato.
+          </p>
+          <p>
+            Pero el hombre comenzó a sentir una repulsión creciente 
+            hacia la bestia. El gato lo seguía a todas partes, 
+            se frotaba contra sus piernas, saltaba a su regazo. 
+            Cuanto más afecto mostraba el animal, más lo odiaba él. 
+            Y fue entonces cuando notó algo que le heló la sangre:
+            al nuevo gato también le faltaba un ojo.
+          </p>
+        </div>
+
+        <div class="act2-pullquote fade-in-up">
+          La bestia no me abandonaba ni de día ni de noche. 
+          Y cuando soñaba, me parecía sentir su aliento cálido 
+          sobre mi rostro, sus garras en mi garganta.
+        </div>
+      </div>
+    </div>
+
+    <!-- GIF + texto: la paranoia crece -->
+    <div class="row align-items-center g-4 mb-5 fade-in-up">
+      <div class="col-md-5">
+        <div class="act2-media-card">
+          <img
+            src="https://media.giphy.com/media/l4FGni1RBAR2OWsGk/giphy.gif"
+            alt="Sombra perturbadora, oscuridad"
+            loading="lazy"
+          />
+          <p class="caption">La presencia del segundo gato comenzó a invadir los sueños del narrador.</p>
+        </div>
+      </div>
+      <div class="col-md-7">
+        <h4 class="mb-3" style="font-family:'Playfair Display',serif; color:var(--act2-text);">La mancha que se transforma</h4>
+        <p>
+          La mancha blanca en el pecho del animal fue cambiando 
+          lentamente de forma —o eso creía el hombre. Con el paso 
+          de las semanas, comenzó a ver en ella la silueta 
+          inconfundible de una horca. El instrumento de la muerte 
+          de Plutón, ahora grabado en el cuerpo de su sucesor.
+        </p>
+        <p>
+          El narrador perdió el sueño. El terror nocturno lo consumía. 
+          Ya no era capaz de estar en la misma habitación que el gato. 
+          Lo que había comenzado como incomodidad se había convertido 
+          en una angustia existencial, un miedo sin nombre que lo 
+          paralizaba en las noches.
+        </p>
+        <div class="divider-act2"></div>
+        <p style="font-size:.9rem; color:var(--act2-muted); font-style:italic;">
+          Poe nos muestra cómo la culpa no procesada se transforma en 
+          alucinación. El gato no ha cambiado: ha cambiado la mente 
+          que lo observa.
+        </p>
+      </div>
+    </div>
+
+    <!-- Imagen oscura + análisis literario -->
+    <div class="row align-items-center g-4 mb-5 flex-md-row-reverse fade-in-up">
+      <div class="col-md-5">
+        <div class="act2-media-card">
+          <img
+            src="https://media.giphy.com/media/TlK63EQERmiAVzMEgO4/giphy.gif"
+            alt="Horror psicológico, oscuridad"
+            loading="lazy"
+            style="filter: saturate(.3) contrast(1.3) brightness(.6);"
+          />
+          <p class="caption">El hogar se convierte en una jaula psicológica para el narrador.</p>
+        </div>
+      </div>
+      <div class="col-md-7">
+        <h4 class="mb-3" style="font-family:'Playfair Display',serif; color:var(--act2-text);">La violencia que escala</h4>
+        <p>
+          Un día, bajando a la bodega, el gato se interpuso en 
+          los pies del hombre y casi lo hizo caer por las escaleras. 
+          Cegado por la furia, levantó un hacha con la intención 
+          de matar al animal. Su esposa intentó detenerlo. 
+          El hombre giró y, sin pensarlo, hundió el hacha en el 
+          cráneo de su propia mujer.
+        </p>
+        <p>
+          El crimen era masivo. Real. Irreversible. Con una calma 
+          que él mismo encontraba aterradora, el narrador concibió 
+          el plan para ocultar el cuerpo: lo emparedó en uno de los 
+          muros de la bodega, como los monjes medievales que 
+          construían sus catacumbas.
+        </p>
+        <p>
+          El gato había desaparecido. Por primera vez en meses, 
+          el hombre durmió profundamente.
+        </p>
+      </div>
+    </div>
+
+    <!-- Video: análisis del cuento -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 fade-in-up">
+        <div class="act2-media-card">
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/9Bk2E9ReIVQ"
+              title="Análisis El Gato Negro Poe"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              style="filter: saturate(.7) contrast(1.1);"
+            ></iframe>
+          </div>
+          <p class="caption">El horror psicológico de Poe: entre la locura y la culpa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-act2"></div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center fade-in-up">
+        <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.15rem; color:var(--act2-muted);">
+          Creyó haber ganado. Creyó haber silenciado al mundo.<br/>
+          Pero los muros también tienen voz.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Transición Acto 2 → 3 -->
+<div class="act-transition t2to3"></div>
+
+<!-- =============================================
+     ACTO III — La confesión / El muro que habla
+============================================= -->
+<section id="act3">
+  <div class="act-header">
+    <p class="act-number" style="color:#4a0000;">⸻ Acto III ⸻</p>
+    <h2 class="act-title">La voz<br/>detrás del muro</h2>
+    <p class="act-tagline" style="color:#3a1a1a;">No hay crimen perfecto. Solo crímenes que esperan.</p>
+  </div>
+
+  <div class="container">
+
+    <div class="blood-drip">▼ ▼ ▼</div>
+
+    <!-- La confianza falsa -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-7 col-md-10">
+        <div class="fade-in-up glitch-text">
+          <p>
+            Los días transcurrieron. La policía visitó la casa. 
+            El narrador los recibió con una calma impasible, 
+            casi con orgullo. Los llevó por cada habitación, 
+            cada rincón, cada sótano. No había nada que temer: 
+            el trabajo había sido perfecto, los ladrillos perfectamente 
+            colocados, la cal bien distribuida.
+          </p>
+          <p>
+            Y fue entonces —precisamente cuando los agentes se 
+            disponían a marcharse— cuando ocurrió.
+          </p>
+        </div>
+
+        <div class="act3-pullquote fade-in-up">
+          Gentilhombres, he aquí mis convicciones. Estos muros 
+          están bien construidos. ¡Sólidos, perfectamente sólidos! 
+          —Y al decirlo golpeé fuertemente con el bastón el muro 
+          detrás del cual descansaba el cadáver de mi esposa.
+        </div>
+      </div>
+    </div>
+
+    <!-- GIF perturbador -->
+    <div class="row align-items-center g-4 mb-5 fade-in-up">
+      <div class="col-md-5">
+        <div class="act3-media-card">
+          <img
+            src="https://media.giphy.com/media/l4FGj3xEDEDDHfXYs/giphy.gif"
+            alt="Horror, oscuridad, terror"
+            loading="lazy"
+          />
+          <p class="caption">El grito que surgió del muro.</p>
+        </div>
+      </div>
+      <div class="col-md-7" style="position:relative;">
+        <h4 class="mb-3" style="font-family:'UnifrakturMaguntia',cursive; color:#8b0000; font-size:1.8rem;">El grito</h4>
+        <p>
+          Del interior del muro surgió un sonido. Primero un 
+          gemido sofocado, apenas audible. Luego se elevó, 
+          se transformó, se convirtió en un alarido largo, 
+          continuo, completamente inhumano —un chillido de 
+          triunfo y de horror que ninguno de los presentes 
+          olvidaría jamás.
+        </p>
+        <p>
+          Los agentes derrumbaron el muro en cuestión de minutos. 
+          Ahí estaba el cadáver de la mujer, ya en avanzado estado 
+          de descomposición. Y sobre su cabeza, con la boca roja 
+          y el único ojo brillando como brasa, estaba sentado el 
+          gato negro.
+        </p>
+        <p>
+          Al emparar a su esposa, el hombre había encerrado 
+          vivo al animal sin saberlo. Y el gato —ese instrumento 
+          de lo que algunos llamarían justicia divina— lo había 
+          delatado.
+        </p>
+      </div>
+    </div>
+
+    <!-- Segunda imagen impactante -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 fade-in-up">
+        <div class="act3-media-card">
+          <img
+            src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif"
+            alt="Oscuridad, terror, revelación"
+            loading="lazy"
+            style="filter: saturate(.05) contrast(1.5) brightness(.5); max-height:350px; width:100%; object-fit:cover;"
+          />
+          <p class="caption">La revelación final: el crimen perfecto nunca existe.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reflexión final -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-7 col-md-10">
+        <div class="fade-in-up">
+          <h4 style="font-family:'UnifrakturMaguntia',cursive; color:#6b0000; font-size:1.8rem; margin-bottom:1.2rem;">¿Qué nos dice Poe?</h4>
+          <p>
+            "El Gato Negro" no es un cuento de fantasmas ni de 
+            monstruos sobrenaturales. Es un estudio clínico de 
+            la desintegración moral. El verdadero horror de Poe 
+            reside en que el narrador es perfectamente consciente 
+            de su locura —y la describe con una lucidez aterradora.
+          </p>
+          <p>
+            El gato es el espejo del crimen. La culpa que el hombre 
+            nunca procesó encontró su forma en ese animal que no 
+            podía matar del todo. La perversidad, concepto central 
+            de Poe, no es la maldad exterior: es el impulso 
+            autodestructivo que vive dentro de cada uno.
+          </p>
+          <p>
+            El cuento termina donde empezó: en una celda, con un 
+            hombre esperando ser ejecutado. La narración circular 
+            confirma que no hay escapatoria. La mente que se 
+            destruye a sí misma no puede ser salvada por la razón, 
+            porque la razón fue lo primero que perdió.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blood-drip" style="font-size:1.2rem; letter-spacing:1rem; opacity:.4;">
+      ✝ &nbsp; ✝ &nbsp; ✝
+    </div>
+
+    <!-- Cita final -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-6 text-center fade-in-up">
+        <div class="act3-pullquote" style="transform:rotate(.5deg); text-align:center; border:1px solid #3a0000;">
+          Entonces mi felicidad fue suprema: ¡el monstruo había 
+          caído en la trampa que le tendí! ¡Había emparedado al 
+          gato dentro de la tumba!
+        </div>
+        <p style="color:#3a1515; font-family:'Crimson Pro',serif; font-style:italic; margin-top:1rem;">
+          — Edgar Allan Poe, 1843
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =============================================
+     FOOTER
+============================================= -->
+<footer id="footer">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Branding -->
+      <div class="col-lg-4 col-md-6">
+        <p class="footer-brand">El Gato Negro</p>
+        <p class="footer-quote">"El único paraíso verdadero es el paraíso que hemos perdido."</p>
+        <p style="font-size:.8rem; color:#2a1515; font-family:'Crimson Pro',serif;">
+          Adaptación digital del cuento de Edgar Allan Poe (1843).<br/>
+          Proyecto académico · Todos los derechos de la obra original 
+          pertenecen al dominio público.
+        </p>
+      </div>
+
+      <!-- Integrantes -->
+      <div class="col-lg-4 col-md-6">
+        <h6>Integrantes del grupo</h6>
+        <ul>
+          <li>[ Nombre completo integrante 1 ]</li>
+          <li>[ Nombre completo integrante 2 ]</li>
+          <li>[ Nombre completo integrante 3 ]</li>
+          <li>[ Nombre completo integrante 4 ]</li>
+        </ul>
+      </div>
+
+      <!-- Espacio académico -->
+      <div class="col-lg-4 col-md-12">
+        <h6>Espacio académico</h6>
+        <ul>
+          <li style="border:none; padding-bottom:.5rem;">[ Nombre de la materia / asignatura ]</li>
+        </ul>
+        <h6 style="margin-top:1.5rem;">Navegación</h6>
+        <ul>
+          <li><a href="#act1" style="color:#5a3a3a; text-decoration:none;">Acto I — La inocencia perdida</a></li>
+          <li><a href="#act2" style="color:#5a3a3a; text-decoration:none;">Acto II — El regreso de lo reprimido</a></li>
+          <li><a href="#act3" style="color:#5a3a3a; text-decoration:none;">Acto III — La voz detrás del muro</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p style="margin:0;">
+        Edgar Allan Poe · <em>The Black Cat</em> · 1843 · Dominio público · 
+        Proyecto académico sin fines de lucro
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // =============================================
+  // SCROLL OBSERVER — fade in up
+  // =============================================
+  const fadeEls = document.querySelectorAll('.fade-in-up');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        fadeObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  fadeEls.forEach(el => fadeObserver.observe(el));
+
+  // =============================================
+  // NAV DOTS — active state
+  // =============================================
+  const sections = {
+    'act1': document.getElementById('act1'),
+    'act2': document.getElementById('act2'),
+    'act3': document.getElementById('act3'),
+  };
+  const dots = {
+    'act1': document.querySelector('[data-act="1"]'),
+    'act2': document.querySelector('[data-act="2"]'),
+    'act3': document.querySelector('[data-act="3"]'),
+  };
+
+  function getActiveAct() {
+    const scrollY = window.scrollY + window.innerHeight * 0.4;
+    const a1top = sections.act1.offsetTop;
+    const a2top = sections.act2.offsetTop;
+    const a3top = sections.act3.offsetTop;
+
+    if (scrollY >= a3top) return 'act3';
+    if (scrollY >= a2top) return 'act2';
+    return 'act1';
+  }
+
+  function updateDots() {
+    const active = getActiveAct();
+    Object.keys(dots).forEach(k => {
+      dots[k].classList.toggle('active', k === active);
+    });
+  }
+
+  window.addEventListener('scroll', updateDots, { passive: true });
+  updateDots();
+
+  // =============================================
+  // BODY BG TRANSITION per act
+  // =============================================
+  function updateBodyTheme() {
+    const active = getActiveAct();
+    document.body.style.background = {
+      act1: 'var(--act1-bg)',
+      act2: 'var(--act2-bg)',
+      act3: 'var(--act3-bg)',
+    }[active];
+  }
+
+  window.addEventListener('scroll', updateBodyTheme, { passive: true });
+</script>
+
+</body>
+</html>
